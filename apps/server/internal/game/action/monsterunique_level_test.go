@@ -256,6 +256,27 @@ func TestUniqueSunChancesAreExactlyTheTable(t *testing.T) {
 		"MOB_RM_TAHOMET":    1500, // Demon Shaitan
 		"MOB_TQ_WHITESNAKE": 5000, // BeakYung the White Viper
 		"MOB_TQ_BLACKSNAKE": 2500, // SoSo the Black Viper
+
+		"MOB_TQ_TOMBGENERAL":        100,  // Tomb General Hyun
+		"MOB_TQ_TOMBGENERAL_CLON":   100,  // Tomb General Bi
+		"MOB_TQ_TOMBGENERAL_CLON2":  100,  // Tomb General Ho
+		"MOB_TQ_TOMBGENERAL_CLON3":  100,  // Tomb General Jin
+		"MOB_TQ_SNAKEGENERAL":       200,  // Snake General Ki
+		"MOB_TQ_SNAKEGENERAL_CLON":  200,  // Snake General Jung
+		"MOB_TQ_SNAKEGENERAL_CLON2": 200,  // Snake General Yul
+		"MOB_TQ_SNAKEGENERAL_CLON3": 200,  // Snake General Hew
+		"MOB_TQ_NORTHGUARDIAN":      1000, // JeonUk the Black Tortoise
+		"MOB_TQ_SOUTHGUARDIAN":      1000, // YumJae the Blue Hawk
+		"MOB_TQ_EASTGUARDIAN":       1000, // SoHaow the White Tiger
+		"MOB_TQ_WESTGUARDIAN":       1000, // TaeHo the Blue Dragon
+		"MOB_TQ_FLAMEMASTER":        1500, // ShinMoo the Man of Flames
+
+		"MOB_RM_ROC":           10000, // Roc
+		"MOB_RM_SPIRITS":       500,   // Undine
+		"MOB_RM_SPIRITS_CLON":  500,   // Salamander
+		"MOB_RM_SPIRITS_CLON2": 500,   // Sylph
+		"MOB_RM_SPIRITS_CLON3": 500,   // Gnome
+		"MOB_RM_TAHOMET_ROC":   1500,  // Demon Shaitan of the Roc chain
 	}
 	if got := UniqueSunChances(); !maps.Equal(got, want) {
 		t.Fatalf("Sun chances = %v, want exactly %v", got, want)
@@ -267,8 +288,8 @@ func TestUniqueSunChancesAreExactlyTheTable(t *testing.T) {
 TestUniqueSunChanceFollowsTheTable
 
 Each unique's own Sun chance, drawn just under the threshold (a Sun) and at
-it (no Sun): Tiger Girl 100, Demon Shaitan 1500 and the White Viper 5000 of
-10000. The two draws are the combined-million roll; a zero second draw keeps
+it (no Sun): Tiger Girl 100, a tomb general clone 100, a snake general 200,
+Demon Shaitan 1500 and the White Viper 5000 of 10000. The two draws are the combined-million roll; a zero second draw keeps
 the first as the residue.
 ================
 */
@@ -279,6 +300,8 @@ func TestUniqueSunChanceFollowsTheTable(t *testing.T) {
 		chance   uint32
 	}{
 		{"Tiger Girl", "MOB_CH_TIGERWOMAN", 100},
+		{"Tomb General Jin", "MOB_TQ_TOMBGENERAL_CLON3", 100},
+		{"Snake General Ki", "MOB_TQ_SNAKEGENERAL", 200},
 		{"Demon Shaitan", "MOB_RM_TAHOMET", 1500},
 		{"White Viper", "MOB_TQ_WHITESNAKE", 5000},
 	} {
@@ -297,15 +320,32 @@ func TestUniqueSunChanceFollowsTheTable(t *testing.T) {
 
 /*
 ================
+TestRocLeavesASunEveryKill
+
+The Roc's chance is the whole domain: the highest residue a draw can leave
+still drops its Sun.
+================
+*/
+func TestRocLeavesASunEveryKill(t *testing.T) {
+	for _, draw := range []uint32{0, uniqueSunChanceDomain - 1} {
+		rt := Runtime{DropRoll: dropRollSequence(draw, 0)}
+		if sun, ok := rt.rollUniqueSun("MOB_RM_ROC"); !ok || !sun {
+			t.Fatalf("Roc draw %d of 10000: sun = %v/%v, want a Sun", draw, sun, ok)
+		}
+	}
+}
+
+/*
+================
 TestUniquesOutsideTheSunTableLeaveNoSun
 
-A tomb _L3 row, the Roc and the Snake General get the Star and Moon but
+A viper _L3 row, Seth and a Forgotten World boss get the Star and Moon but
 never a Sun, and consume no Sun draw: the kill's draws are exactly the ones
 the Star and Moon take, measured through the same pick path.
 ================
 */
 func TestUniquesOutsideTheSunTableLeaveNoSun(t *testing.T) {
-	for _, codename := range []string{"MOB_TQ_BLACKSNAKE_L3", "MOB_RM_ROC", "MOB_TQ_SNAKEGENERAL"} {
+	for _, codename := range []string{"MOB_TQ_BLACKSNAKE_L3", "MOB_SD_SETH", "MOB_FW_TAESE_090"} {
 		t.Run(codename, func(t *testing.T) {
 			rt, _, c, target := newCombatTestRuntimeAtLevel(t, 1, 20)
 			installLootReferences(t, rt)

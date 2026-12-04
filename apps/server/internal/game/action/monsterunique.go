@@ -320,11 +320,14 @@ const uniqueSealAttempts = 32
 // in: 10000 means a guaranteed Sun every kill.
 const uniqueSunChanceDomain uint32 = 10000
 
-// uniqueSunChances is the guaranteed Seal of Sun chance of each field unique,
-// in uniqueSunChanceDomain units, keyed by the shipped base codename (owner
-// 2026-11-30). A build-locked STR/INT copy shares its base's chance; every
-// other unique, and an _L2/_L3 or _CLON row, draws no Sun at all. The
-// website's catalogue publishes this same table.
+// uniqueSunChances is the guaranteed Seal of Sun chance of each unique, in
+// uniqueSunChanceDomain units, keyed by the shipped codename: the field
+// uniques and vipers (owner 2026-11-30), the tomb generals and guardians,
+// ShinMoo and the Roc chain (owner 2026-12-05). Each _CLON row is its own
+// boss and is listed by name. A build-locked STR/INT copy shares its base's
+// chance; every other unique (an _L2/_L3 row, the Pharaoh Temple, the
+// Forgotten World, the event bosses) draws no Sun at all. The website's
+// catalogue publishes this same table.
 var uniqueSunChances = map[string]uint32{
 	"MOB_CH_TIGERWOMAN": 100,  // Tiger Girl
 	"MOB_EU_KERBEROS":   100,  // Cerberus
@@ -335,6 +338,27 @@ var uniqueSunChances = map[string]uint32{
 	"MOB_RM_TAHOMET":    1500, // Demon Shaitan
 	"MOB_TQ_WHITESNAKE": 5000, // BeakYung the White Viper
 	"MOB_TQ_BLACKSNAKE": 2500, // SoSo the Black Viper
+
+	"MOB_TQ_TOMBGENERAL":        100,  // Tomb General Hyun
+	"MOB_TQ_TOMBGENERAL_CLON":   100,  // Tomb General Bi
+	"MOB_TQ_TOMBGENERAL_CLON2":  100,  // Tomb General Ho
+	"MOB_TQ_TOMBGENERAL_CLON3":  100,  // Tomb General Jin
+	"MOB_TQ_SNAKEGENERAL":       200,  // Snake General Ki
+	"MOB_TQ_SNAKEGENERAL_CLON":  200,  // Snake General Jung
+	"MOB_TQ_SNAKEGENERAL_CLON2": 200,  // Snake General Yul
+	"MOB_TQ_SNAKEGENERAL_CLON3": 200,  // Snake General Hew
+	"MOB_TQ_NORTHGUARDIAN":      1000, // JeonUk the Black Tortoise
+	"MOB_TQ_SOUTHGUARDIAN":      1000, // YumJae the Blue Hawk
+	"MOB_TQ_EASTGUARDIAN":       1000, // SoHaow the White Tiger
+	"MOB_TQ_WESTGUARDIAN":       1000, // TaeHo the Blue Dragon
+	"MOB_TQ_FLAMEMASTER":        1500, // ShinMoo the Man of Flames
+
+	"MOB_RM_ROC":           10000, // Roc: a Sun every kill
+	"MOB_RM_SPIRITS":       500,   // Undine
+	"MOB_RM_SPIRITS_CLON":  500,   // Salamander
+	"MOB_RM_SPIRITS_CLON2": 500,   // Sylph
+	"MOB_RM_SPIRITS_CLON3": 500,   // Gnome
+	"MOB_RM_TAHOMET_ROC":   1500,  // Demon Shaitan of the Roc chain
 }
 
 /*

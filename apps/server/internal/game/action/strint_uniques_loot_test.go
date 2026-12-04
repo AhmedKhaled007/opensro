@@ -99,7 +99,7 @@ func TestUniqueSunChanceReachesACopy(t *testing.T) {
 		{"MOB_CH_TIGERWOMAN_STR", 100},
 		{"MOB_CH_TIGERWOMAN_INT", 100},
 		{"MOB_RM_TAHOMET_INT", 1500},
-		{"MOB_RM_ROC", 0},
+		{"MOB_SD_SETH", 0},
 		{"MOB_TQ_BLACKSNAKE_L3", 0},
 	} {
 		got, ok := uniqueSunChance(tc.codename)

@@ -33,8 +33,11 @@ ticket rules default ON; the new equipment-level and seal rules are opt-in:
     in five and one Seal of Sun at the unique's own chance: Tiger Girl and
     Cerberus 1%, Captain Ivy and Uruchi 5%, Isyutaru 8%, Lord Yarkan 10%,
     Demon Shaitan 15%, the White Viper 50% and the Black Viper 25%, with
-    STR/INT copies sharing their base's chance and every other unique
-    guaranteeing no Sun (action/uniqueSunChances, owner 2026-11-30).
+    STR/INT copies sharing their base's chance (owner 2026-11-30); each
+    Tomb General 1%, each Snake General 2%, the four tomb guardians 10%,
+    ShinMoo 15%, the Roc 100%, the four Roc spirits 5% and the Roc
+    chain's Demon Shaitan 15% (owner 2026-12-05); every other unique
+    guarantees no Sun (action/uniqueSunChances).
     Appended after admission and the drop cap, so neither can take a
     guaranteed seal. Default OFF.
 
